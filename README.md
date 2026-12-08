@@ -6,11 +6,12 @@ MoonBeam 的独立实验性文档站框架插件仓库，通过纯声明式 `sit
 
 ```text
 moonbeam-docsite-profiles/
-├── manifest.json             # 声明 sites:profile 权限与 siteProfiles 列表（v0.2.0）
-├── main.js                   # 满足插件包规范的最小生命周期入口（解析阶段不执行）
+├── manifest.json                 # 声明 sites:profile 权限、homepage 与 siteProfiles 列表
+├── main.js                       # 满足插件包规范的最小生命周期入口（解析阶段不执行）
 ├── profiles/
-│   ├── mkdocs.json           # MkDocs / Material for MkDocs 画像
-│   └── vitepress.json        # VitePress 画像
+│   ├── mkdocs.json               # MkDocs / Material for MkDocs 画像
+│   └── vitepress.json            # VitePress 画像
+├── .github/workflows/release.yml # 推送 v* 标签时自动打包 .zip 并发布 GitHub Release
 └── README.md
 ```
 
@@ -27,8 +28,18 @@ moonbeam-docsite-profiles/
   - 跨页侧栏合并（`mergeSidebar: true`）：自动合并 `/guide/`、`/api/` 等多侧栏分组。
   - 提示框保留（`callouts: ".custom-block"`）与多语言切换器隔离（`scope.switcherSelector`）。
 
-## 本地安装测试
+## 在线安装与升级
 
-1. 将 `manifest.json`、`main.js`、`profiles/` 打包为 `.zip`（或直接使用导出的 `moonbeam-docsite-profiles.zip`）。
-2. 在 MoonBeam 中打开 **设置 → 插件 → 本地安装（.zip）** 安装并启用。
-3. 回到书架点击 **「＋ → 选择文件夹 / 粘贴链接」**，导入 MkDocs 或 VitePress 文档站即可。
+1. 在 MoonBeam 中打开 **设置 → 插件 → 从 GitHub 链接安装**，粘贴仓库地址：
+   `https://github.com/BandieraRosa/moonbeam-docsite-profiles`
+2. MoonBeam 会自动拉取最新 GitHub Release 中的 `.zip` 资产包完成安装；后续发布新版本后，在插件管理页点击 **检查更新** 即可一键在线升级（本地 `.zip` 安装的版本同样会依据 `manifest.json` 中的 `homepage` 自动检测更新）。
+
+## 发布新版本
+
+1. 更新 `profiles/` 中的画像配置，并在 `manifest.json` 中递增 `version`（如 `0.2.1`）。
+2. 提交并打同名标签推送：
+   ```bash
+   git tag v0.2.1
+   git push origin main --tags
+   ```
+3. GitHub Actions 会自动校验版本号、打包包含 `profiles/` 的 `.zip` 并发布对应 Release。
