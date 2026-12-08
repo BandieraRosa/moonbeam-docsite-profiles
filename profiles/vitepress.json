@@ -1,20 +1,34 @@
 {
   "id": "vitepress",
   "name": "VitePress",
-  "marker": "meta[name=\"generator\"][content*=\"VitePress\" i], #VPSidebarNav, .VPContent .vp-doc",
+  "marker": "meta[name=\"generator\"][content*=\"VitePress\" i], #VPSidebarNav, .VPContent .vp-doc, .VPContent .VPHero",
+  "landingLinkSelector": ".VPHero a.VPButton[href], .VPNavBarMenu a.VPLink[href]",
   "body": ".vp-doc, main .VPDoc .content-container, main article",
   "remove": "script, style, template, noscript, form, iframe, object, embed, svg, math, a.header-anchor, button.copy, span.lang, .VPDocFooter, .VPDocAside, .edit-link, .last-updated",
   "tree": "#VPSidebarNav .VPSidebarItem, aside.VPSidebar .VPSidebarItem",
   "sidebar": "#VPSidebarNav, aside.VPSidebar, .VPNavBarMenu",
+  "mergeSidebar": true,
+  "callouts": ".custom-block",
   "next": "a.pager-link.next, a[rel=\"next\"]",
   "title": ".vp-doc h1, h1",
   "scope": {
-    "langAttr": true
+    "langAttr": true,
+    "switcherSelector": ".VPNavBarTranslations a[href]"
   },
-  "enum": {
-    "mode": "nav-links",
-    "excludePrefixes": ["/blog", "/changelog"]
-  },
+  "enum": [
+    {
+      "mode": "sitemap",
+      "excludePrefixes": ["/blog", "/changelog"]
+    },
+    {
+      "mode": "nav-links",
+      "excludePrefixes": ["/blog", "/changelog"]
+    },
+    {
+      "mode": "render-links",
+      "excludePrefixes": ["/blog", "/changelog"]
+    }
+  ],
   "browser": {
     "mode": "structure",
     "readySelector": ".vp-doc",

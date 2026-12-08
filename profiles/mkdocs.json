@@ -6,17 +6,28 @@
   "remove": "script, style, template, noscript, form, iframe, object, embed, svg, math, .headerlink, .md-content__button, .md-source-file, .md-feedback, .md-clipboard, nav.md-footer__inner, .md-nav--secondary",
   "tree": ".md-sidebar--primary .md-nav__item, nav.md-nav--primary li.md-nav__item, .wy-menu-vertical li",
   "sidebar": ".md-sidebar--primary, nav.md-nav--primary, .wy-menu-vertical",
+  "mergeSidebar": true,
+  "callouts": ".admonition, details.note, details.tip, details.warning, details.danger, details.info",
   "next": "a.md-footer__link--next, a[rel=\"next\"]",
   "title": "h1",
   "scope": {
-    "langAttr": true
+    "langAttr": true,
+    "switcherSelector": ".md-version__link[href], .md-select__link[href]"
   },
-  "enum": {
-    "mode": "search-json",
-    "path": "search/search_index.json",
-    "itemsKey": "docs",
-    "locationKey": "location"
-  },
+  "enum": [
+    {
+      "mode": "search-json",
+      "path": "search/search_index.json",
+      "itemsKey": "docs",
+      "locationKey": "location"
+    },
+    {
+      "mode": "sitemap"
+    },
+    {
+      "mode": "nav-links"
+    }
+  ],
   "browser": {
     "mode": "static"
   }
