@@ -2,15 +2,15 @@
   "id": "vitepress",
   "name": "VitePress",
   "marker": "meta[name=\"generator\"][content*=\"VitePress\" i], #VPSidebarNav, .VPContent .vp-doc, .VPContent .VPHero",
-  "landingLinkSelector": ".VPHero a.VPButton[href], .VPNavBarMenu a.VPLink[href]",
-  "body": ".vp-doc, main .VPDoc .content-container, main article",
+  "landingLinkSelector": ".VPHero a.VPButton[href], a.VPButton[href], .VPNavBarMenu a.VPLink[href], header a.VPLink[href], a.vt-menu-link[href], a.is-menu-link[href], header a[href*=\"/docs\"], header a[href*=\"/guide\"]",
+  "body": ".vp-doc, .vt-doc, .doc-content, main .VPDoc .content-container, main article",
   "remove": "script, style, template, noscript, form, iframe, object, embed, svg, math, a.header-anchor, button.copy, span.lang, .VPDocFooter, .VPDocAside, .edit-link, .last-updated",
-  "tree": "#VPSidebarNav .VPSidebarItem, aside.VPSidebar .VPSidebarItem",
-  "sidebar": "#VPSidebarNav, aside.VPSidebar, .VPNavBarMenu",
+  "tree": "#VPSidebarNav .VPSidebarItem, aside.VPSidebar .VPSidebarItem, #VPSidebarNav .group > section.VPSidebarGroup, #VPSidebarNav section.VPSidebarGroup a.link, .sidebar-group, .sidebar-group a.link",
+  "sidebar": "#VPSidebarNav, aside.VPSidebar, .sidebar-groups, .VPNavBarMenu, aside nav",
   "mergeSidebar": true,
   "callouts": ".custom-block",
   "next": "a.pager-link.next, a[rel=\"next\"]",
-  "title": ".vp-doc h1, h1",
+  "title": ".vp-doc h1, .vt-doc h1, .doc-content h1, h1",
   "scope": {
     "langAttr": true,
     "switcherSelector": ".VPNavBarTranslations a[href]"
@@ -31,7 +31,7 @@
   ],
   "browser": {
     "mode": "structure",
-    "readySelector": ".vp-doc",
+    "readySelector": ".vp-doc, .vt-doc, .doc-content",
     "expandSelector": "#VPSidebarNav .caret",
     "settleMs": 400
   }
