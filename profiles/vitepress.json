@@ -1,0 +1,24 @@
+{
+  "id": "vitepress",
+  "name": "VitePress",
+  "marker": "meta[name=\"generator\"][content*=\"VitePress\" i], #VPSidebarNav, .VPContent .vp-doc",
+  "body": ".vp-doc, main .VPDoc .content-container, main article",
+  "remove": "script, style, template, noscript, form, iframe, object, embed, svg, math, a.header-anchor, button.copy, span.lang, .VPDocFooter, .VPDocAside, .edit-link, .last-updated",
+  "tree": "#VPSidebarNav .VPSidebarItem, aside.VPSidebar .VPSidebarItem",
+  "sidebar": "#VPSidebarNav, aside.VPSidebar, .VPNavBarMenu",
+  "next": "a.pager-link.next, a[rel=\"next\"]",
+  "title": ".vp-doc h1, h1",
+  "scope": {
+    "langAttr": true
+  },
+  "enum": {
+    "mode": "nav-links",
+    "excludePrefixes": ["/blog", "/changelog"]
+  },
+  "browser": {
+    "mode": "structure",
+    "readySelector": ".vp-doc",
+    "expandSelector": "#VPSidebarNav .caret",
+    "settleMs": 400
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "moonbeam-docsite-profiles",
+  "name": "VitePress & MkDocs 文档站支持（实验）",
+  "version": "0.1.0",
+  "description": "实验性文档站框架画像扩展：通过纯声明式 siteProfiles 为 MoonBeam 补充 VitePress 与 MkDocs（含 Material for MkDocs）离线导入与伴读支持。",
+  "author": "BandieraRossa",
+  "minAppVersion": "1.0.6",
+  "isDesktopOnly": true,
+  "main": "main.js",
+  "siteProfiles": [
+    "profiles/mkdocs.json",
+    "profiles/vitepress.json"
+  ],
+  "categories": ["functionality", "productivity"],
+  "platforms": ["windows", "macos", "linux"],
+  "permissions": ["sites:profile"]
+}

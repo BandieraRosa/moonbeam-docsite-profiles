@@ -1,0 +1,23 @@
+{
+  "id": "mkdocs",
+  "name": "MkDocs / Material for MkDocs",
+  "marker": "meta[name=\"generator\"][content*=\"mkdocs\" i], body[data-md-color-scheme], script[src*=\"search/main.js\"]",
+  "body": "article.md-content__inner, main .md-content article, [role=\"main\"]",
+  "remove": "script, style, template, noscript, form, iframe, object, embed, svg, math, .headerlink, .md-content__button, .md-source-file, .md-feedback, .md-clipboard, nav.md-footer__inner, .md-nav--secondary",
+  "tree": ".md-sidebar--primary .md-nav__item, nav.md-nav--primary li.md-nav__item, .wy-menu-vertical li",
+  "sidebar": ".md-sidebar--primary, nav.md-nav--primary, .wy-menu-vertical",
+  "next": "a.md-footer__link--next, a[rel=\"next\"]",
+  "title": "h1",
+  "scope": {
+    "langAttr": true
+  },
+  "enum": {
+    "mode": "search-json",
+    "path": "search/search_index.json",
+    "itemsKey": "docs",
+    "locationKey": "location"
+  },
+  "browser": {
+    "mode": "static"
+  }
+}
