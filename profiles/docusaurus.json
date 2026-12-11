@@ -5,9 +5,10 @@
   "body": "article .theme-doc-markdown, [class*='generatedIndexPage'], main article",
   "callouts": ".theme-admonition, .admonition",
   "sidebar": ".theme-doc-sidebar-menu, aside nav.menu > ul.menu__list",
-  "mergeSidebar": true,
   "next": "a.pagination-nav__link--next",
   "remove": ".hash-link, .theme-edit-this-page, nav, aside, script, style, template, noscript, form, iframe, object, embed, svg, math",
-  "enum": { "mode": "sitemap" },
+  "enum": {
+    "mode": "sitemap"
+  },
   "adapter": "adapters/docusaurus.js"
 }

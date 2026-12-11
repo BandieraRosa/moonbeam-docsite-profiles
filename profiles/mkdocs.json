@@ -2,34 +2,16 @@
   "id": "mkdocs",
   "name": "MkDocs / Material for MkDocs",
   "marker": "meta[name=\"generator\"][content*=\"mkdocs\" i], body[data-md-color-scheme], script[src*=\"search/main.js\"]",
-  "landingLinkSelector": ".mdx-hero a.md-button[href], a.md-button[href]",
   "body": "article.md-content__inner, main .md-content article, [role=\"main\"]",
   "remove": "script, style, template, noscript, form, iframe, object, embed, svg, math, .headerlink, .md-content__button, .md-source-file, .md-feedback, .md-clipboard, nav.md-footer__inner, .md-nav--secondary",
-  "tree": ".md-sidebar--primary .md-nav:not(.md-nav--secondary) > .md-nav__list > .md-nav__item, nav.md-nav--primary:not(.md-nav--secondary) li.md-nav__item, .wy-menu-vertical li, .navbar-nav li",
   "sidebar": ".md-sidebar--primary, nav.md-nav--primary, .wy-menu-vertical, .navbar-nav",
-  "mergeSidebar": true,
-  "callouts": ".admonition, details.note, details.tip, details.warning, details.danger, details.info",
   "next": "a.md-footer__link--next, a[rel=\"next\"]",
   "title": "h1",
-  "scope": {
-    "langAttr": true,
-    "switcherSelector": ".md-version__link[href], .md-select__link[href]"
+  "enum": {
+    "mode": "search-json",
+    "path": "search/search_index.json",
+    "itemsKey": "docs",
+    "locationKey": "location"
   },
-  "enum": [
-    {
-      "mode": "search-json",
-      "path": "search/search_index.json",
-      "itemsKey": "docs",
-      "locationKey": "location"
-    },
-    {
-      "mode": "sitemap"
-    },
-    {
-      "mode": "nav-links"
-    }
-  ],
-  "browser": {
-    "mode": "static"
-  }
+  "adapter": "adapters/mkdocs.js"
 }

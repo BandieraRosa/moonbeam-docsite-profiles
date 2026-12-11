@@ -1,6 +1,6 @@
 # moonbeam-docsite-profiles
 
-MoonBeam 的独立文档站框架插件仓库，通过 `siteProfiles` 声明式画像与可选 `adapter` 适配器脚本挂载 **Docusaurus**、**MkDocs（含 Material for MkDocs）** 与 **VitePress**，支持离线导入、目录导航、提示框样式保留与跨页 AI 伴读。
+MoonBeam 的独立文档站框架插件仓库，通过极简 `siteProfiles` 声明与 CommonJS `adapter` 适配器脚本挂载 **Docusaurus**、**MkDocs（含 Material for MkDocs）** 与 **VitePress**，支持离线导入、目录导航、提示框样式保留与跨页 AI 伴读。
 
 ## 目录结构
 
@@ -10,10 +10,12 @@ moonbeam-docsite-profiles/
 ├── main.js                       # 满足插件包规范的最小生命周期入口
 ├── profiles/
 │   ├── docusaurus.json           # Docusaurus v2 / v3 画像（挂载 adapters/docusaurus.js）
-│   ├── mkdocs.json               # MkDocs / Material for MkDocs 声明式画像
-│   └── vitepress.json            # VitePress 声明式画像
+│   ├── mkdocs.json               # MkDocs / Material for MkDocs 画像（挂载 adapters/mkdocs.js）
+│   └── vitepress.json            # VitePress 画像（挂载 adapters/vitepress.js）
 ├── adapters/
-│   └── docusaurus.js             # Docusaurus CommonJS 适配器（挂载根回溯、多版本隔离、折叠侧栏合并与防误删校验）
+│   ├── docusaurus.js             # Docusaurus CommonJS 适配器（挂载根回溯、多版本隔离、折叠侧栏合并、主题图/卡片/提示框归一与防误删校验）
+│   ├── mkdocs.js                 # MkDocs CommonJS 适配器（落地页跳转、search_index/sitemap/nav 回退链、版本/语言隔离、跨页侧栏合并与提示框归一）
+│   └── vitepress.js              # VitePress CommonJS 适配器（落地页跳转、sitemap/nav/render 回退链、多语言与 blog 隔离、跨页侧栏合并与提示框归一）
 ├── .github/workflows/release.yml # 推送 v* 标签时自动打包 .zip 并发布 GitHub Release
 └── README.md
 ```
@@ -21,11 +23,11 @@ moonbeam-docsite-profiles/
 ## 已支持的文档站框架
 
 - **Docusaurus（`profiles/docusaurus.json` + `adapters/docusaurus.js`）**：
-  - 完整支持落地页跳转、深层子页自动回溯站点挂载根、多版本/多语言 Switcher 精确隔离、折叠侧栏合并、WAF/错误页防误删、本地 `canonical` 映射与提示框保留。
-- **MkDocs / Material for MkDocs（`profiles/mkdocs.json`）**：
-  - 枚举回退链（`search/search_index.json` → `sitemap.xml` → `nav-links`）、跨页侧栏合并、提示框保留与切换器隔离。
-- **VitePress（`profiles/vitepress.json`）**：
-  - 落地页自动跳入、枚举回退链（`sitemap` → `nav-links` → `render-links`）、跨页侧栏合并、提示框保留与多语言隔离。
+  - 落地页跳转、深层子页自动回溯站点挂载根、多版本/多语言 Switcher 精确隔离、折叠侧栏合并、WAF/错误页防误删、本地 `canonical` 映射、双主题图片/卡片与提示框归一。
+- **MkDocs / Material for MkDocs（`profiles/mkdocs.json` + `adapters/mkdocs.js`）**：
+  - 落地页自动跳入、枚举回退链（`search/search_index.json` → `sitemap.xml` → `nav-links`）、多版本/多语言切换器隔离、跨页侧栏合并与提示框归一。
+- **VitePress（`profiles/vitepress.json` + `adapters/vitepress.js`）**：
+  - 落地页自动跳入、枚举回退链（`sitemap` → `nav-links` → `render-links`）、多语言与 `/blog`/`/changelog` 隔离、跨页侧栏合并与提示框归一。
 
 ## 在线安装与升级
 
