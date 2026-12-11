@@ -721,6 +721,27 @@ module.exports = {
       browserMode: "auto",
       browserOpts: { readySelector: profile.body, settleMs: undefined },
       readSidebar: readDocusaurusSidebar,
+      transformBody(body, doc) {
+        for (const img of Array.from(body.querySelectorAll("img"))) {
+          const cls = img.getAttribute("class") || "";
+          if (/themedComponent--light/i.test(cls)) img.classList.add("mb-only-light");
+          else if (/themedComponent--dark/i.test(cls)) img.classList.add("mb-only-dark");
+        }
+        for (const el of Array.from(body.querySelectorAll(".theme-admonition, .admonition"))) {
+          const tokens = new Set((el.getAttribute("class") || "").toLowerCase().split(/\s+/).filter(Boolean));
+          const has = (...names) => names.some((n) => tokens.has(n));
+          el.classList.add("mb-callout");
+          if (has("danger", "error", "alert--danger", "theme-admonition-danger")) el.classList.add("mb-callout-danger");
+          else if (has("warning", "caution", "attention", "alert--warning", "theme-admonition-warning", "theme-admonition-caution")) el.classList.add("mb-callout-warning");
+          else if (has("tip", "hint", "success", "alert--success", "theme-admonition-tip")) el.classList.add("mb-callout-tip");
+          else if (has("info", "seealso", "alert--info", "theme-admonition-info")) el.classList.add("mb-callout-info");
+          const heading = el.querySelector("[class*='admonitionHeading'], .admonition-title");
+          if (heading) heading.classList.add("mb-callout-title");
+        }
+        for (const a of Array.from(body.querySelectorAll("a.card, a[class*='docCard']"))) {
+          a.classList.add("mb-card");
+        }
+      },
       fallbackBody(doc) {
         if (
           Boolean(doc.querySelector(profile.marker)) &&
