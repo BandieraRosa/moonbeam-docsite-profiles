@@ -1,0 +1,36 @@
+{
+  "id": "docusaurus",
+  "name": "Docusaurus",
+  "marker": "meta[name=generator][content^='Docusaurus'], meta[name='docsearch:docusaurus_tag'][content]",
+  "landingLinkSelector": "main a[href], article a[href], .navbar a[href], nav a[href]",
+  "body": "article .theme-doc-markdown, [class*='generatedIndexPage'], main article",
+  "bodyFallback": "main",
+  "callouts": ".theme-admonition, .admonition",
+  "sidebar": ".theme-doc-sidebar-menu li, aside nav.menu > ul.menu__list li",
+  "mergeSidebar": true,
+  "widenRoot": true,
+  "next": "a.pagination-nav__link--next",
+  "remove": ".hash-link, .theme-edit-this-page, nav, aside, script, style, template, noscript, form, iframe, object, embed, svg, math",
+  "scope": {
+    "meta": [
+      ["docusaurus_locale", "@lang"],
+      ["docusaurus_tag", "docsearch:docusaurus_tag"],
+      "docusaurus_version"
+    ],
+    "metaPrefix": {
+      "docusaurus_tag": "docs-",
+      "docsearch:docusaurus_tag": "docs-"
+    },
+    "required": true,
+    "switcherSelector": "nav .dropdown__link[href]"
+  },
+  "enum": [
+    { "mode": "sitemap" },
+    { "mode": "render-links" }
+  ],
+  "browser": {
+    "mode": "auto",
+    "readySelector": "article .theme-doc-markdown, [class*='generatedIndexPage'], main article, .theme-doc-sidebar-menu",
+    "expandSelector": ".menu__link--sublist"
+  }
+}

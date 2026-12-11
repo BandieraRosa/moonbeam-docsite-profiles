@@ -1,14 +1,15 @@
 {
   "id": "moonbeam-docsite-profiles",
-  "name": "VitePress & MkDocs 文档站支持（实验）",
-  "version": "0.2.1",
-  "description": "实验性文档站框架画像扩展：基于 MoonBeam v2 声明式 siteProfiles 契约，为 VitePress 与 MkDocs（含 Material for MkDocs）提供落地页跳转、多级枚举回退、跨页侧栏合并、版本/语言隔离与提示框保留。",
+  "name": "Docusaurus / VitePress / MkDocs 文档站支持",
+  "version": "0.3.0",
+  "description": "文档站框架画像扩展：基于 MoonBeam 声明式 siteProfiles 契约，为 Docusaurus、VitePress 与 MkDocs（含 Material for MkDocs）提供落地页跳转、挂载根回溯、多级枚举回退、跨页侧栏合并、版本/语言隔离与提示框保留。",
   "author": "BandieraRosa",
   "homepage": "https://github.com/BandieraRosa/moonbeam-docsite-profiles",
   "minAppVersion": "1.0.6",
   "isDesktopOnly": true,
   "main": "main.js",
   "siteProfiles": [
+    "profiles/docusaurus.json",
     "profiles/mkdocs.json",
     "profiles/vitepress.json"
   ],
