@@ -28,7 +28,7 @@ jobs:
         run: |
           TAG_VER="${GITHUB_REF_NAME#v}"
           ZIP_NAME="moonbeam-docsite-profiles-${TAG_VER}.zip"
-          zip -r "$ZIP_NAME" manifest.json main.js README.md profiles/
+          zip -r "$ZIP_NAME" manifest.json main.js README.md profiles/ adapters/
           echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
 
       - name: Publish GitHub Release
