@@ -1,5 +1,11 @@
 const ASSET_LIKE_RE = /\.(?:png|jpe?g|gif|webp|bmp|svg|ico|css|js|mjs|cjs|json|xml|txt|pdf|zip|gz|tar|woff2?|ttf|eot|mp4|webm|mp3|wav)$/i;
 
+const utf8Decoder = new TextDecoder("utf-8", { ignoreBOM: true });
+function decodeUtf8(bytes) {
+  if (!bytes) return "";
+  return typeof bytes === "string" ? bytes : utf8Decoder.decode(bytes);
+}
+
 function missingFile(err) {
   return Boolean(err && (err.code === "ENOENT" || err.code === "ENOTDIR" || err.status === 404));
 }
@@ -91,7 +97,7 @@ function readTreeSidebar(doc, selector, resolve) {
 }
 
 function langScope(doc) {
-  const lang = doc.documentElement.getAttribute("lang")?.trim() || null;
+  const lang = doc.documentElement?.getAttribute("lang")?.trim() || null;
   return lang ? JSON.stringify([lang]) : null;
 }
 
@@ -130,7 +136,7 @@ async function followLandingCta(entryDoc, entryResource, source, remote, cfg) {
     try {
       const nextRes = await readRoute(source, remote, key, target.relative);
       if (nextRes.bytes) {
-        const nextDoc = parseHTML(nextRes.bytes.toString("utf8")).document;
+        const nextDoc = parseHTML(decodeUtf8(nextRes.bytes)).document;
         if (hasDocBody(nextDoc)) {
           if (hasDocTree(nextDoc)) return { entryDoc: nextDoc, entryResource: nextRes };
           if (!fallback && !hasDocBody(entryDoc)) fallback = { entryDoc: nextDoc, entryResource: nextRes };
@@ -224,7 +230,7 @@ module.exports = {
     // Fallback chain: search-json -> sitemap -> nav-links
     try {
       const res = await source.read(MKDOCS_CFG.searchJsonPath);
-      const parsed = JSON.parse(res.bytes.toString("utf8"));
+      const parsed = JSON.parse(decodeUtf8(res.bytes));
       if (Array.isArray(parsed?.docs)) {
         for (const item of parsed.docs) {
           if (typeof item?.location === "string" && item.location.trim()) {

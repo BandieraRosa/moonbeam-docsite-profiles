@@ -7,8 +7,5 @@
   "sidebar": "#VPSidebarNav, aside.VPSidebar, .sidebar-groups, .VPNavBarMenu, aside nav",
   "next": "a.pager-link.next, a[rel=\"next\"]",
   "title": ".vp-doc h1, .vt-doc h1, .doc-content h1, h1",
-  "enum": {
-    "mode": "sitemap"
-  },
   "adapter": "adapters/vitepress.js"
 }

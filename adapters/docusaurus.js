@@ -1,6 +1,13 @@
 // MoonBeam DocSite Adapter: Docusaurus (v2 / v3)
 const { parseHTML, resolveSiteRef, readSitemapUrls, selectProfileBody, createHash } = host;
 
+const utf8Decoder = new TextDecoder("utf-8", { ignoreBOM: true });
+const utf8Encoder = new TextEncoder();
+function decodeUtf8(bytes) {
+    if (!bytes) return "";
+    return typeof bytes === "string" ? bytes : utf8Decoder.decode(bytes);
+}
+
 const SWITCHER_SELECTOR = "nav .dropdown__link[href]";
 const SIDEBAR_SELECTOR = ".theme-doc-sidebar-menu, aside nav.menu > ul.menu__list";
 let profile = null;
@@ -10,7 +17,7 @@ function docusaurusScope(doc) {
         .querySelector(`meta[name="docusaurus_${name}"]`)
         ?.getAttribute("content")
         ?.trim();
-    const locale = meta("locale") || doc.documentElement.getAttribute("lang");
+    const locale = meta("locale") || doc.documentElement?.getAttribute("lang");
     const tag = meta("tag") ||
         doc
             .querySelector('meta[name="docsearch:docusaurus_tag"]')
@@ -25,7 +32,7 @@ function docLocale(doc) {
         .querySelector('meta[name="docusaurus_locale"]')
         ?.getAttribute("content")
         ?.trim() ||
-        doc.documentElement.getAttribute("lang")?.trim() ||
+        doc.documentElement?.getAttribute("lang")?.trim() ||
         null);
 }
 // Page identity is independent of the static host's clean-URL / index.html convention.
@@ -290,7 +297,7 @@ async function readDocusaurus(source, home, homeResource, checkCancel, renderPag
             }
             if (!res.bytes)
                 return null;
-            const candidateDoc = parseHTML(res.bytes.toString("utf8")).document;
+            const candidateDoc = parseHTML(decodeUtf8(res.bytes)).document;
             return docusaurusScope(candidateDoc) &&
                 selectProfileBody(candidateDoc, profile.body)
                 ? { doc: candidateDoc, res, landing: doc }
@@ -320,7 +327,7 @@ async function readDocusaurus(source, home, homeResource, checkCancel, renderPag
                 expandSelector: ".menu__link--sublist",
             });
             const renderedDoc = parseHTML(rendered.html).document;
-            const buf = Buffer.from(rendered.html, "utf8");
+            const buf = utf8Encoder.encode(rendered.html);
             const renderedRes = {
                 bytes: buf,
                 stamp: JSON.stringify([
@@ -401,7 +408,7 @@ async function readDocusaurus(source, home, homeResource, checkCancel, renderPag
                 const res = await probeSource.read(rel.relative);
                 if (!res.bytes)
                     return;
-                const doc = parseHTML(res.bytes.toString("utf8")).document;
+                const doc = parseHTML(decodeUtf8(res.bytes)).document;
                 if (docusaurusScope(doc) === scope &&
                     selectProfileBody(doc, profile.body)) {
                     const finalHref = stampUrl(res.stamp) ?? url.href;
@@ -459,7 +466,7 @@ async function readDocusaurus(source, home, homeResource, checkCancel, renderPag
                 const res = await probeSource.read(rel.relative);
                 if (!res.bytes)
                     return null;
-                const doc = parseHTML(res.bytes.toString("utf8")).document;
+                const doc = parseHTML(decodeUtf8(res.bytes)).document;
                 if (docusaurusScope(doc) === scope &&
                     selectProfileBody(doc, profile.body)) {
                     const finalHref = stampUrl(res.stamp) ?? url.href;

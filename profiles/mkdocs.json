@@ -7,11 +7,5 @@
   "sidebar": ".md-sidebar--primary, nav.md-nav--primary, .wy-menu-vertical, .navbar-nav",
   "next": "a.md-footer__link--next, a[rel=\"next\"]",
   "title": "h1",
-  "enum": {
-    "mode": "search-json",
-    "path": "search/search_index.json",
-    "itemsKey": "docs",
-    "locationKey": "location"
-  },
   "adapter": "adapters/mkdocs.js"
 }
